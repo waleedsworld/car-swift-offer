@@ -1,6 +1,5 @@
 
 import React, { useState, useEffect } from "react";
-import { Progress } from "@/components/ui/progress";
 import { Shield } from "lucide-react";
 
 interface PageLoaderProps {
@@ -80,19 +79,34 @@ const PageLoader: React.FC<PageLoaderProps> = ({ onLoaded }) => {
   }, [onLoaded]);
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white">
-      <div className="flex items-center justify-center mb-8">
-        <Shield className="w-16 h-16 mr-4 text-[#007ac8]" />
-        <h1 className="text-4xl md:text-5xl font-bold">Snap My Car AI</h1>
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-mesh-brand text-white">
+      {/* Ambient orbs */}
+      <div className="pointer-events-none absolute left-1/4 top-1/4 h-64 w-64 -translate-x-1/2 rounded-full bg-[hsl(var(--brand))]/30 blur-3xl animate-float" />
+      <div className="pointer-events-none absolute bottom-1/4 right-1/4 h-72 w-72 translate-x-1/2 rounded-full bg-[hsl(var(--brand-accent))]/20 blur-3xl animate-float" style={{ animationDelay: "-3s" }} />
+
+      <div className="relative flex flex-col items-center">
+        <div className="mb-8 flex items-center justify-center gap-4">
+          <span className="grid h-16 w-16 place-items-center rounded-2xl bg-white/10 backdrop-blur animate-pulse-ring">
+            <Shield className="h-9 w-9 text-[hsl(var(--brand-accent))]" />
+          </span>
+          <h1 className="font-display text-4xl font-extrabold tracking-tight md:text-5xl">
+            Snap My Car <span className="text-gradient-brand">AI</span>
+          </h1>
+        </div>
+
+        {/* Brand gradient progress bar */}
+        <div className="mb-4 h-2 w-64 overflow-hidden rounded-full bg-white/15">
+          <div
+            className="h-full rounded-full bg-brand-gradient transition-[width] duration-500 ease-out"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+
+        <p className="text-sm text-white/70">
+          Loading {imagesLoaded} of {totalImages} assets
+          <span className="ml-1 font-semibold text-white">({progress}%)</span>
+        </p>
       </div>
-      
-      <div className="w-64 mb-4">
-        <Progress value={progress} className="h-2" />
-      </div>
-      
-      <p className="text-sm text-gray-600">
-        Loading {imagesLoaded} of {totalImages} assets ({progress}%)
-      </p>
     </div>
   );
 };

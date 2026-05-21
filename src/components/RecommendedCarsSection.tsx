@@ -93,24 +93,25 @@ const RecommendedCarsSection = () => {
       : defaultImage;
 
     return (
-      <Card className="overflow-hidden h-full border border-gray-200 hover:shadow-lg transition-shadow">
-        <div className="relative">
-          <img 
-            src={mainImage} 
-            alt={car.title} 
-            className="h-40 w-full object-cover"
+      <Card className="group hover-lift h-full cursor-pointer overflow-hidden border border-gray-200">
+        <div className="relative overflow-hidden">
+          <img
+            src={mainImage}
+            alt={car.title}
+            className="h-40 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
             onError={(e) => {
               e.currentTarget.src = defaultImage;
             }}
           />
-          <Badge className="absolute top-2 right-2 bg-[#007ac8]">Featured</Badge>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/30 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          <Badge className="absolute right-2 top-2 border-0 bg-primary shadow-sm">Featured</Badge>
         </div>
         <CardContent className="p-4">
-          <h3 className="font-semibold line-clamp-1">{car.title}</h3>
-          <p className="text-lg font-bold text-[#007ac8]">${car.price.toLocaleString()}</p>
-          <p className="text-sm text-gray-500 line-clamp-1">{car.year} {car.make} {car.model}</p>
+          <h3 className="line-clamp-1 font-semibold transition-colors group-hover:text-primary">{car.title}</h3>
+          <p className="text-lg font-bold text-primary">${car.price.toLocaleString()}</p>
+          <p className="line-clamp-1 text-sm text-gray-500">{car.year} {car.make} {car.model}</p>
           {car.location && (
-            <p className="text-xs text-gray-500 mt-1 line-clamp-1">{car.location}</p>
+            <p className="mt-1 line-clamp-1 text-xs text-gray-500">{car.location}</p>
           )}
         </CardContent>
       </Card>

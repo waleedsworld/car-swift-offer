@@ -18,6 +18,18 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+				display: ['"Bricolage Grotesque"', '"Plus Jakarta Sans"', 'ui-sans-serif', 'sans-serif'],
+			},
+			boxShadow: {
+				soft: '0 2px 8px -2px hsl(222 47% 20% / 0.08), 0 6px 20px -8px hsl(222 47% 20% / 0.12)',
+				elevated: '0 12px 32px -12px hsl(222 47% 20% / 0.25)',
+				brand: '0 12px 30px -10px hsl(203 100% 39% / 0.45)',
+			},
+			backgroundImage: {
+				'brand-gradient': 'linear-gradient(100deg, hsl(var(--brand)), hsl(var(--brand-accent)))',
+			},
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
@@ -84,11 +96,36 @@ export default {
 					to: {
 						height: '0'
 					}
+				},
+				'fade-in-up': {
+					from: { opacity: '0', transform: 'translateY(18px)' },
+					to: { opacity: '1', transform: 'translateY(0)' }
+				},
+				'fade-in': {
+					from: { opacity: '0' },
+					to: { opacity: '1' }
+				},
+				float: {
+					'0%, 100%': { transform: 'translateY(0)' },
+					'50%': { transform: 'translateY(-10px)' }
+				},
+				shimmer: {
+					'100%': { transform: 'translateX(100%)' }
+				},
+				'pulse-ring': {
+					'0%': { boxShadow: '0 0 0 0 hsl(var(--brand) / 0.5)' },
+					'70%': { boxShadow: '0 0 0 12px hsl(var(--brand) / 0)' },
+					'100%': { boxShadow: '0 0 0 0 hsl(var(--brand) / 0)' }
 				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
+				'accordion-up': 'accordion-up 0.2s ease-out',
+				'fade-in-up': 'fade-in-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+				'fade-in': 'fade-in 0.6s ease-out forwards',
+				float: 'float 6s ease-in-out infinite',
+				shimmer: 'shimmer 2s infinite',
+				'pulse-ring': 'pulse-ring 2s cubic-bezier(0.66, 0, 0, 1) infinite'
 			}
 		}
 	},
