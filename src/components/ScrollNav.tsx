@@ -53,7 +53,7 @@ const ScrollNav: React.FC<{ visible: boolean }> = ({ visible }) => {
               className="h-10 w-auto"
             />
           </Link>
-          <nav className="hidden md:flex gap-4 items-center">
+          <nav className="hidden lg:flex gap-4 items-center">
             <NavigationMenu>
               <NavigationMenuList>
                 {/* Buy Dropdown - Compact Version */}
