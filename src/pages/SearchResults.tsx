@@ -8,6 +8,7 @@ import TrustedBanner from "@/components/TrustedBanner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
+import CompareButton from "@/components/compare/CompareButton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -991,6 +992,9 @@ const SearchResults = () => {
                           <Link to={`/listing/${car.id}`} key={car.id}>
                             <Card className="h-full hover:shadow-lg transition-shadow overflow-hidden group bg-yellow-50 border-yellow-200">
                               <div className="relative">
+                                <div className="absolute top-2 left-2 z-10">
+                                  <CompareButton car={car} />
+                                </div>
                                 {/* Show appropriate badge based on listing type */}
                                 {getListingType(car) && (
                                   <Badge 
@@ -1048,6 +1052,9 @@ const SearchResults = () => {
                       <Link to={`/listing/${car.id}`} key={car.id}>
                         <Card className="h-full hover:shadow-lg transition-shadow overflow-hidden group">
                           <div className="relative">
+                            <div className="absolute top-2 left-2 z-10">
+                              <CompareButton car={car} />
+                            </div>
                             {/* Show appropriate badge based on listing type */}
                             {getListingType(car) && (
                               <Badge 

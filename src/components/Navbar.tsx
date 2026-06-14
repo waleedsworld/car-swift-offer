@@ -47,7 +47,7 @@ const researchDropdownItems = [
   { title: "Advice", href: "/search?researchType=advice" },
   { title: "Best cars", href: "/search?researchType=best" },
   { title: "Owner reviews", href: "/search?researchType=owner-reviews" },
-  { title: "Compare cars", href: "/search?researchType=compare" },
+  { title: "Compare cars", href: "/compare" },
   { title: "Electric cars", href: "/search?fuelType=electric" },
   { title: "Car of the year", href: "/search?researchType=car-of-year" },
 ];
@@ -100,10 +100,10 @@ export function Navbar() {
       {/* Main navbar */}
       <header className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 max-w-screen-2xl items-center">
-          <div className="md:hidden">
-            <Button 
-              variant="ghost" 
-              size="icon" 
+          <div className="lg:hidden">
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={() => setIsMobileSidebarOpen(true)}
               className="mr-2"
             >
@@ -111,15 +111,15 @@ export function Navbar() {
               <span className="sr-only">Toggle menu</span>
             </Button>
           </div>
-          <div className="mr-4 hidden md:flex">
+          <div className="mr-4 hidden lg:flex">
             <Link to="/" className="mr-6 flex items-center space-x-2">
-              <img 
-                src="https://i.ibb.co/FqhBrfc1/Whats-App-Image-2025-04-24-at-16-33-19.jpg" 
+              <img
+                src="https://i.ibb.co/FqhBrfc1/Whats-App-Image-2025-04-24-at-16-33-19.jpg"
                 alt="Snap My Car"
-                className="h-12 w-auto" 
+                className="h-12 w-auto"
               />
             </Link>
-            <nav className="hidden md:flex gap-6 items-center">
+            <nav className="hidden lg:flex gap-6 items-center">
               {/* Main Navigation Menu */}
               <NavigationMenu>
                 <NavigationMenuList>
@@ -283,13 +283,13 @@ export function Navbar() {
             </nav>
           </div>
           
-          {/* Logo for mobile */}
-          <div className="md:hidden">
+          {/* Logo for mobile / tablet */}
+          <div className="lg:hidden">
             <Link to="/" className="flex items-center">
-              <img 
-                src="https://i.ibb.co/FqhBrfc1/Whats-App-Image-2025-04-24-at-16-33-19.jpg" 
+              <img
+                src="https://i.ibb.co/FqhBrfc1/Whats-App-Image-2025-04-24-at-16-33-19.jpg"
                 alt="Snap My Car"
-                className="h-10 w-auto" 
+                className="h-10 w-auto"
               />
             </Link>
           </div>

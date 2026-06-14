@@ -8,6 +8,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import CarDetails from '@/components/CarDetails';
+import CompareButton from '@/components/compare/CompareButton';
 import { Chat } from '@/components/chat/Chat';
 import { MessageSquareIcon } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
@@ -257,9 +258,32 @@ const CarListingPage = () => {
       <Navbar />
       
       <div className="flex-grow container mx-auto px-4 py-8">
-        <Link to="/" className="text-[#007ac8] hover:text-[#0069b4] flex items-center mb-6">
-          &larr; Back to listings
-        </Link>
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <Link to="/" className="text-[#007ac8] hover:text-[#0069b4] flex items-center">
+            &larr; Back to listings
+          </Link>
+          {listing && (
+            <CompareButton
+              variant="full"
+              car={{
+                id: listing.id,
+                title: listing.title,
+                make: listing.make,
+                model: listing.model,
+                year: listing.year,
+                price: listing.price,
+                mileage: listing.mileage,
+                color: listing.color,
+                transmission: listing.transmission,
+                fuel_type: listing.fuel_type,
+                body_type: listing.body_type,
+                location: listing.location,
+                images: listing.images,
+                features: listing.features,
+              }}
+            />
+          )}
+        </div>
         
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Image gallery */}
