@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import TrustedBanner from "@/components/TrustedBanner";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import HeroSectionB from "@/components/HeroSectionB";
+import { useHeroVariant } from "@/hooks/useHeroVariant";
 import SearchForm from "@/components/SearchForm";
 import CategoryStrip from "@/components/CategoryStrip";
 import RecommendedCarsSection from "@/components/RecommendedCarsSection";
@@ -15,6 +17,7 @@ import PageLoader from "@/components/PageLoader";
 
 const Index: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
+  const heroVariant = useHeroVariant();
 
   // Handler for when loading is complete
   const handleLoadingComplete = () => {
@@ -41,7 +44,7 @@ const Index: React.FC = () => {
 
         {/* 3. Main content will take whatever space it needs */}
         <main className="flex-grow">
-          <HeroSection />
+          {heroVariant === "b" ? <HeroSectionB /> : <HeroSection />}
 
           <section className="container mx-auto px-4 py-8 space-y-8">
             {/* Keep the negative margin for the form to overlap the hero section */}
