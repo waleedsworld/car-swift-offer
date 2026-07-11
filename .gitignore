@@ -25,3 +25,9 @@ dist-ssr
 .DS_Store
 
 .agent-tmp/
+
+# Test artifacts
+coverage
+playwright-report
+test-results
+.vitest
