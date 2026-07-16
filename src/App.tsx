@@ -18,6 +18,7 @@ import SnapAI from "./pages/SnapAI";
 import AboutUs from "./pages/AboutUs";
 import ContactUs from "./pages/ContactUs";
 import Account from "./pages/Account";
+import BackToTop from "./components/BackToTop";
 
 const queryClient = new QueryClient();
 
@@ -43,6 +44,7 @@ const App = () => (
               <Route path="/account" element={<Account />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            <BackToTop />
           </BrowserRouter>
         </TooltipProvider>
       </NotificationsProvider>
